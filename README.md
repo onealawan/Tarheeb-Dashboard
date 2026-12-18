@@ -1,0 +1,49 @@
+# Tarheeb Dashboard
+
+Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal lengkap dengan itinerary, Petugas, Vendor Konsumsi), Data Travel, Kalkulator Harga (modal, profit, margin), serta template Penawaran, Invoice, dan MoU (bisa diedit lalu diunduh PDF).
+
+## Isi folder
+- `index.html` dashboard utama
+- `firebase-config.js` tempat menempel konfigurasi Firebase
+- `penawaran.html`, `invoice.html`, `mou.html` template dokumen (semua file berada di satu folder, tanpa subfolder)
+- `firebase.json`, `firestore.rules` pengaturan Firebase
+
+## Fitur baru
+- **Itinerary** di form Jadwal (tanggal, jam, kegiatan, lokasi). Tombol **Detail** pada jadwal menampilkan ringkasan lengkap dan bisa disalin untuk WhatsApp.
+- **Data Travel**: PIC, WhatsApp, alamat, dan kesepakatan harga khusus. Jadwal memilih travel dari daftar ini.
+- **Kalkulator Harga**: hitung modal, profit, dan margin per grup. Tarif bisa diubah dan disimpan (di Firebase, koleksi `tarif`).
+
+- **Dokumen Tersimpan**: dari menu template, isi judul lalu tekan **Simpan ke dashboard**. Dokumen tersimpan di Firestore (koleksi `dokumen`) sehingga bisa dibuka dari iPad maupun HP. Buka kembali lewat menu Dokumen Tersimpan.
+
+- **Keuangan**: tagihan per jadwal, status DP dan pelunasan, sisa tagihan, modal aktual, profit.
+- **Pengingat** 7 hari ke depan di Beranda (petugas, itinerary, vendor, DP, pelunasan).
+- **Peran pengguna**: admin (akses penuh) dan petugas (hanya Beranda dan Penjadwalan, tanpa tarif/harga). Admin pertama: masuk sekali, lalu ubah `role` di Firestore (koleksi `users`) dari `pending` menjadi `admin`. Aturan baru ada di `firestore-rules.txt` dan wajib ditempel ulang di tab Rules.
+
+- **Terintegrasi dengan template**: tombol **Invoice** di Keuangan serta **MoU** dan **Penawaran** di Data Travel mengisi template otomatis dari data dashboard. Tombol **Kirim ke customer** menyiapkan PDF lalu membuka menu bagikan (WhatsApp, dan lain-lain) di iPad atau HP.
+
+- **Tanda Terima**: tombol **TT DP** dan **TT Pelunasan** di Keuangan mengisi tanda terima dari data tagihan (isi nominal diterima dan tanggal bayar di form Tagihan).
+
+- **Penomoran otomatis**: invoice, tanda terima, MoU, dan penawaran mendapat nomor berurutan, misalnya `INV/THH/XII/2026/001`, `KW/...`, `MOU/...`, `PNW/...`. Nomor dibuat sekali per dokumen dan tersimpan (koleksi `nomor`), jadi dokumen yang dibuka ulang tidak berganti nomor.
+- **Keuangan otomatis**: status DP, pelunasan, dan Sudah dibayar dihitung dari nominal Rupiah yang diterima.
+
+- **Rekap Dokumen**: daftar semua dokumen bernomor (invoice, tanda terima, MoU, penawaran) dengan pencarian nomor atau nama travel, filter jenis, tanggal, nominal, dan status. Tombol **Buka** membuka ulang dokumennya.
+
+## Mode demo
+Tanpa konfigurasi, dashboard langsung jalan dan menyimpan data di browser perangkat (localStorage).
+
+## Menyambungkan Firebase
+1. Buka console.firebase.google.com, buat project.
+2. **Authentication** > Sign-in method > aktifkan **Email/Password**, lalu tambahkan pengguna (email dan kata sandi Anda).
+3. **Firestore Database** > Create database. Di tab Rules, tempel isi `firestore.rules`, lalu Publish.
+4. **Project settings** > Your apps > ikon Web (</>) > daftarkan aplikasi, lalu salin objek `firebaseConfig` ke `firebase-config.js`.
+
+## Mengunggah ke GitHub (tanpa laptop)
+1. Di github.com buat repository baru, lalu **Add file > Upload files** dan unggah seluruh isi folder ini.
+
+## Menayangkan
+- **GitHub Pages (paling mudah):** repository > Settings > Pages > Deploy from a branch > `main` / root. Lalu di Firebase Console > Authentication > Settings > **Authorized domains**, tambahkan `namaanda.github.io`.
+- **Firebase Hosting:** buka shell.cloud.google.com (bisa dari iPad), unduh repository, lalu jalankan `npx firebase-tools login --no-localhost`, `npx firebase-tools use ID-PROJECT`, `npx firebase-tools deploy`.
+
+## Catatan
+- Jangan membuka Firestore untuk publik. Aturan di `firestore.rules` hanya mengizinkan pengguna yang sudah login.
+- Draf yang belum disimpan ke dashboard hanya tersimpan sementara di browser perangkat. Dokumen yang sudah ditekan Simpan ke dashboard tersimpan di Firebase.
