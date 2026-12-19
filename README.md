@@ -30,6 +30,10 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 
 - **Ikon aplikasi**: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, dan `manifest.webmanifest` membuat ikon Tarheeb muncul saat dashboard ditambahkan ke Layar Utama.
 
+- **Menu lebih ringkas**: Kalkulator (Handling, Paket LA), Template (Penawaran, Invoice, MoU, Tanda Terima), dan Dokumen (Tersimpan, Rekap) dijadikan satu menu dengan tab.
+- **Paket LA**: Kalkulator Paket LA (`la.html`) bisa disimpan per customer (Travel atau Private), dijadikan penawaran PDF bernomor, dan otomatis masuk Dokumen Tersimpan. Jadwal jenis Paket LA mengikuti isi kalkulator (hotel, malam, kamar, layanan).
+- **Penomoran**: format `001/INV/THH/XII/2026` (urutan di depan). Kode: INV, TTP (tanda terima), MOU, PNW. Setiap nomor tercatat otomatis di Rekap Dokumen.
+
 ## Mode demo
 Tanpa konfigurasi, dashboard langsung jalan dan menyimpan data di browser perangkat (localStorage).
 

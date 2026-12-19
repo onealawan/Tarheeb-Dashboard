@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kalkulator Paket LA Umroh</title>
+<meta name="claude:search" content="Kalkulator harga paket Land Arrangement (LA) umroh. Isi jumlah pax, hotel Makkah dan Madinah (tipe kamar, harga, malam), transport, visa, handling, city tour, lalu lihat total biaya, harga jual per pax, untung, margin, dan DP minimal, dan simpan penawaran sebagai PDF untuk jamaah. Mirip spreadsheet costing untuk travel umroh dan haji.">
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#2b2118;--mut:#74685b;--line:#e3ddd3;--acc:#8a6232;--accbg:#f1e8d9;--bad:#b4451f;--ok:#2f7a4d;--in:#faf8f4;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#18130e;--card:#221b14;--ink:#f0e8dc;--mut:#a79a89;--line:#3a3025;--acc:#d6ac6c;--accbg:#2f2518;--bad:#ef8a62;--ok:#7fcf9c;--in:#1a1510;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#18130e;--card:#221b14;--ink:#f0e8dc;--mut:#a79a89;--line:#3a3025;--acc:#d6ac6c;--accbg:#2f2518;--bad:#ef8a62;--ok:#7fcf9c;--in:#1a1510;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;padding-bottom:84px}
+main{max-width:720px;margin:0 auto;padding:18px 14px}
+h1{font-size:22px;margin:4px 0 2px;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 16px;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
+h2{font-size:16px;margin:0 0 10px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:3px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--in);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-height:40px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.full{grid-column:1/-1}
+.row{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}
+.chk{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink);margin:0;min-height:40px}
+.chk input{width:18px;min-height:18px;height:18px}
+button{font:inherit;border:1px solid var(--line);background:var(--in);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+button.p{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:600}
+button.x{color:var(--bad)}
+.note{font-size:12.5px;color:var(--mut);margin:8px 0 0}
+.warn{color:var(--bad)}
+.ok{color:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+td:first-child,th:first-child{text-align:left}
+th{font-weight:600;color:var(--mut);font-size:12.5px}
+tr.t td{font-weight:700;border-bottom:2px solid var(--acc)}
+.sm{display:block;font-size:12px;color:var(--mut);font-weight:400}
+.big{background:var(--accbg);border-radius:10px;padding:12px;margin:10px 0}
+.big b{font-size:24px;letter-spacing:-.01em}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;gap:12px;z-index:5}
+.bar div{max-width:720px}
+.bar span{display:block;font-size:12px;color:var(--mut)}
+.bar b{font-size:17px}
+.scroll{overflow-x:auto}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+<main>
+<h1>Kalkulator Paket LA Umroh</h1>
+<p class="sub">Isi komponen biaya, lalu harga jual, untung, dan kebutuhan DP dihitung otomatis. Data tersimpan di perangkat ini.</p>
+<div id="app"></div>
+<section><h2>Ringkasan</h2><div id="out"></div></section>
+<section><button class="p" id="pdf">Buat PDF penawaran</button><p class="note" id="pdfmsg"></p></section>
+<section><button id="reset">Kembalikan ke contoh awal</button></section>
+</main>
+<div class="bar"><div><span>Harga jual per pax</span><b id="b1">–</b></div><div><span>Untung total</span><b id="b2">–</b></div><div><span>DP minimal</span><b id="b3">–</b></div></div>
+<script>
+const KEY="la-calc-v1";const NL=String.fromCharCode(10);
+const def=()=>({name:"",pax:22,idr:18250,sar:3.75,buf:3,
+ hotels:{mk:{name:"Olayan Ajyad",nights:3,rooms:[{t:4,n:5,p:1125},{t:3,n:1,p:1025}]},
+         md:{name:"ODST",nights:4,rooms:[{t:4,n:5,p:890},{t:3,n:1,p:845}]}},
+ items:[
+  {n:"Bus fulltrip",p:2600,c:"SAR",b:"grup",q:1,adv:50,opt:false},
+  {n:"Muthowwif (per hari)",p:250,c:"SAR",b:"grup",q:9,adv:0,opt:false},
+  {n:"Muthowwifah Raudhoh",p:250,c:"SAR",b:"grup",q:1,adv:0,opt:false},
+  {n:"Visa",p:2800000,c:"IDR",b:"pax",q:1,adv:0,opt:false},
+  {n:"Full handling",p:60,c:"USD",b:"pax",q:1,adv:0,opt:false},
+  {n:"City tour",p:0,c:"SAR",b:"grup",q:1,adv:0,opt:false},
+  {n:"Kereta cepat Mekkah–Madinah",p:300,c:"SAR",b:"pax",q:1,adv:0,opt:true}],
+ mode:"profit",val:75,step:5,addProfit:10,hotelAdv:100,dp:40,title:'PAKET LAND ARRANGEMENT UMROH',mdOpt:'ODST HOTEL / AL ANSHOR GOLDEN TULIP',mkOpt:'OLAYAN AJYAD / ORISINA HOTEL / AZKA AL MAQAM HOTEL',meal:'FULLBOARD',
+ inc:['{HOTEL}','Visa umroh (sudah termasuk asuransi)','Transport bus fulltrip','Muthowwif 9 hari','Muthowwifah Raudhoh','City tour Mekkah & Madinah','Handling Saudi full service:','  1. Handling bandara (keberangkatan & kepulangan)','  2. Sambutan di bandara (air Zamzam kemasan botol & kurma)','  3. Porter bandara (keberangkatan & kepulangan)','  4. Tip driver (untuk 5 trip)','  5. Nasi box menu Indonesia (saat kedatangan dan kepulangan)','  6. Handling hotel (Makkah & Madinah)','  7. Air Zamzam 5 liter di setiap kamar (Makkah & Madinah)','  8. Tip bellboy hotel (Makkah & Madinah)','  9. Snack untuk 4 trip','  10. Air Zamzam untuk kepulangan'].join(NL),
+ exc:['Tiket pesawat internasional (pulang-pergi)','Kereta cepat Mekkah - Madinah (tersedia sebagai add-on opsional)','Makan di luar fullboard hotel & fasilitas handling','Kebutuhan pribadi (laundry, telepon, belanja, tip pribadi)','Kelebihan bagasi','City tour / ziarah di luar program'].join(NL),
+ notes:['Harga paket yang tertera adalah untuk LA Landing JED (T1) dan Departure JED (T1)','Untuk kustomisasi paket silahkan menghubungi kami','Harga sewaktu-waktu dapat berubah sesuai kebijakan hotel'].join(NL)});
+let S;
+try{const v=localStorage.getItem(KEY);S=v?Object.assign(def(),JSON.parse(v)):def()}catch(e){S=def()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const num=(k,v,l,extra="")=>`<div><label>${l}</label><input data-k="${k}" type="number" inputmode="decimal" step="any" min="0" value="${v}" ${extra}></div>`;
+const txt=(k,v,l,cls="")=>`<div class="${cls}"><label>${l}</label><input data-k="${k}" type="text" value="${esc(v)}"></div>`;
+const sel=(k,v,l,opts)=>`<div><label>${l}</label><select data-k="${k}">${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?"selected":""}>${o[1]}</option>`).join("")}</select></div>`;
+const ROOM=[[1,"Single (1)"],[2,"Double (2)"],[3,"Triple (3)"],[4,"Quad (4)"]];
+const ta=(k,v,l,r)=>`<div class="full"><label>${l}</label><textarea data-k="${k}" rows="${r}">${esc(v)}</textarea></div>`;
+let R={add:[]},LOGO=null,DL=null;
+function hotelHTML(id,title){const h=S.hotels[id];
+ return `<section><h2>${title}</h2><div class="g">${txt(`hotels.${id}.name`,h.name,"Nama hotel")}${num(`hotels.${id}.nights`,h.nights,"Jumlah malam")}</div>`+
+ h.rooms.map((r,i)=>`<div class="row g3">${sel(`hotels.${id}.rooms.${i}.t`,r.t,"Tipe kamar",ROOM)}${num(`hotels.${id}.rooms.${i}.n`,r.n,"Jumlah kamar")}${num(`hotels.${id}.rooms.${i}.p`,r.p,"SAR / kamar / malam")}
+ <div class="full" style="display:flex;justify-content:space-between;align-items:center"><span class="note" id="bp-${id}-${i}"></span><button class="x" data-act="delRoom:${id}:${i}">Hapus tipe</button></div></div>`).join("")+
+ `<div class="row"><button data-act="addRoom:${id}">+ Tambah tipe kamar</button></div><p class="note" id="cap-${id}"></p></section>`}
+function render(){
+ $("#app").innerHTML=
+ `<section><h2>Umum</h2><div class="g">${txt("name",S.name,"Nama paket atau klien","full")}${num("pax",S.pax,"Jumlah pax")}${num("buf",S.buf,"Buffer harga hotel (%)")}${num("idr",S.idr,"Kurs: Rp per 1 USD")}${num("sar",S.sar,"Kurs: SAR per 1 USD")}</div>
+ <p class="note">Buffer dipakai untuk jaga-jaga kenaikan harga hotel. Harga kamar dinaikkan lalu dibulatkan ke atas per 5 SAR.</p></section>`+
+ hotelHTML("mk","Hotel Makkah")+hotelHTML("md","Hotel Madinah")+
+ `<section><h2>Transportasi, visa, dan layanan lain</h2>`+
+ S.items.map((it,i)=>`<div class="${i?"row ":""}g"><div class="full">${txt(`items.${i}.n`,it.n,"Nama item")}</div>${num(`items.${i}.p`,it.p,"Harga")}${sel(`items.${i}.c`,it.c,"Mata uang",[["SAR","SAR"],["USD","USD"],["IDR","IDR"]])}${sel(`items.${i}.b`,it.b,"Dihitung",[["grup","Per grup"],["pax","Per pax"]])}${num(`items.${i}.q`,it.q,"Jumlah (hari, trip, unit)")}${num(`items.${i}.adv`,it.adv,"Dibayar di muka (%)")}
+ <div style="display:flex;flex-direction:column;justify-content:flex-end"><label class="chk"><input type="checkbox" data-k="items.${i}.opt" ${it.opt?"checked":""}>Add-on opsional</label></div>
+ <div class="full" style="display:flex;justify-content:space-between;align-items:center"><span class="note" id="ip-${i}"></span><button class="x" data-act="delItem:${i}">Hapus</button></div></div>`).join("")+
+ `<div class="row"><button data-act="addItem">+ Tambah item</button></div><p class="note">Add-on opsional tidak masuk harga paket utama, dan dijual terpisah per pax.</p></section>`+
+ `<section><h2>Harga jual</h2><div class="g">${sel("mode",S.mode,"Cara menentukan harga",[["profit","Untung per pax (USD)"],["margin","Margin dari harga jual (%)"],["manual","Harga jual manual per pax (USD)"]])}${num("val",S.val,"Nilai")}${num("step",S.step,"Bulatkan ke atas (USD)")}${num("addProfit",S.addProfit,"Untung add-on per pax (USD)")}</div></section>`+
+ `<section><h2>Pembayaran di muka</h2><div class="g">${num("hotelAdv",S.hotelAdv,"Hotel dibayar di muka (%)")}${num("dp",S.dp,"DP dari klien (%)")}</div><p class="note">Bayar di muka untuk item lain diatur di tiap baris di atas.</p></section>`+
+ `<section><h2>Isi penawaran PDF</h2><div class="g">${txt("title",S.title,"Judul penawaran","full")}${txt("mdOpt",S.mdOpt,"Pilihan hotel Madinah (tampil di tabel)","full")}${txt("mkOpt",S.mkOpt,"Pilihan hotel Makkah (tampil di tabel)","full")}${txt("meal",S.meal,"Paket makan hotel","full")}${ta("inc",S.inc,"Fasilitas termasuk (satu baris per poin, {HOTEL} diganti baris hotel otomatis)",12)}${ta("exc",S.exc,"Tidak termasuk",6)}${ta("notes",S.notes,"Catatan tambahan",4)}</div><p class="note">Harga, jumlah pax, tipe kamar, malam, dan DP di PDF diambil dari isian di atas.</p></section>`;
+ calc()}
+const $=s=>document.querySelector(s);
+const toUsd=(v,c)=>c==="USD"?v:c==="SAR"?v/S.sar:v/S.idr;
+const buf=p=>Math.ceil(p*(1+S.buf/100)/5)*5;
+const usd=v=>(v<0?"-":"")+"$"+Math.abs(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const idr=v=>(v<0?"-":"")+"Rp"+Math.abs(Math.round(v)).toLocaleString("id-ID");
+const both=v=>`${usd(v)}<span class="sm">${idr(v*S.idr)}</span>`;
+function setP(path,val){const k=path.split(".");let t=S;for(let i=0;i<k.length-1;i++)t=t[k[i]];t[k[k.length-1]]=val}
+function calc(){
+ const pax=S.pax||0,L=[];let cost=0,adv=0;
+ for(const [id,nm] of [["mk","Hotel Makkah"],["md","Hotel Madinah"]]){const h=S.hotels[id];let sar=0,cap=0;
+  h.rooms.forEach((r,i)=>{const bp=buf(r.p);sar+=r.n*bp*h.nights;cap+=r.n*r.t;const e=$(`#bp-${id}-${i}`);if(e)e.textContent=r.p?`Harga budget ${bp} SAR / malam`:""});
+  const u=sar/S.sar;cost+=u;adv+=u*S.hotelAdv/100;L.push([`${nm}${h.name?" ("+esc(h.name)+")":""}`,u]);
+  const c=$(`#cap-${id}`);if(c){c.className="note "+(cap<pax?"warn":"");c.textContent=cap<pax?`Kapasitas kamar ${cap} pax, kurang dari ${pax} pax.`:`Kapasitas kamar ${cap} pax untuk ${pax} pax.`}}
+ let add=[],addCost=0;R={add:[]};
+ S.items.forEach((it,i)=>{const u=toUsd(it.p*it.q*(it.b==="pax"?pax:1),it.c);const e=$(`#ip-${i}`);if(e)e.textContent=`Total ${usd(u)}`;
+  if(it.opt){add.push([esc(it.n),u,it.n]);addCost+=u}else{cost+=u;adv+=u*it.adv/100;L.push([esc(it.n),u])}});
+ const cpp=pax?cost/pax:0;let raw=S.mode==="profit"?cpp+S.val:S.mode==="margin"?cpp/(1-Math.min(S.val,99)/100):S.val;
+ const st=S.step>0&&S.mode!=="manual"?S.step:0;const pp=st?Math.ceil(raw/st-1e-9)*st:raw;
+ const tot=pp*pax,prof=tot-cost,mg=tot?prof/tot*100:0,dpMin=tot?adv/tot*100:0,dpAmt=tot*S.dp/100,gap=adv-dpAmt;
+ let h=`<div class="scroll"><table><tr><th>Komponen biaya</th><th>USD / Rupiah</th></tr>${L.map(r=>`<tr><td>${r[0]}</td><td>${both(r[1])}</td></tr>`).join("")}<tr class="t"><td>Total biaya</td><td>${both(cost)}</td></tr><tr><td>Biaya per pax</td><td>${both(cpp)}</td></tr></table></div>
+ <div class="big"><span class="sm">Harga jual per pax</span><b>${usd(pp)}</b><span class="sm">${idr(pp*S.idr)} per pax</span></div>
+ <table><tr><td>Total harga jual (${pax} pax)</td><td>${both(tot)}</td></tr><tr><td>Untung total</td><td class="${prof<0?"warn":"ok"}">${both(prof)}</td></tr><tr><td>Untung per pax</td><td>${both(pax?prof/pax:0)}</td></tr><tr><td>Margin dari harga jual</td><td>${mg.toFixed(1)}%</td></tr></table>`;
+ if(add.length){h+=`<h2 style="margin-top:16px">Add-on opsional</h2><table>`+add.map(a=>{const ap=pax?Math.ceil((a[1]/pax+S.addProfit)/(S.step||1)-1e-9)*(S.step||1):0;R.add.push([a[2],ap]);return `<tr><td>${a[0]}<span class="sm">Biaya ${usd(pax?a[1]/pax:0)} per pax</span></td><td>${usd(ap)}<span class="sm">harga jual per pax</span></td></tr>`}).join("")+`</table>`}
+ h+=`<h2 style="margin-top:16px">Kebutuhan DP</h2><table><tr><td>Dana yang harus dibayar di muka</td><td>${both(adv)}</td></tr><tr><td>DP minimal dari harga jual</td><td><b>${dpMin.toFixed(1)}%</b></td></tr><tr><td>DP klien ${S.dp}%</td><td>${both(dpAmt)}</td></tr><tr><td>${gap>0?"Kurang (perlu talangan)":"Sisa setelah bayar di muka"}</td><td class="${gap>0?"warn":"ok"}">${both(Math.abs(gap))}</td></tr></table>`;
+ $("#out").innerHTML=h;
+ R.pp=pp;R.tot=tot;R.pax=pax;$("#b1").textContent=usd(pp);$("#b2").textContent=usd(prof);$("#b3").textContent=dpMin.toFixed(1)+"%";
+ save()}
+document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=e.target;
+ let v=t.type==="checkbox"?t.checked:t.type==="number"?(parseFloat(t.value)||0):t.value;
+ if(t.tagName==="SELECT"&&/\.t$|\.n$/.test(k)&&/rooms/.test(k))v=Number(v);
+ setP(k,v);calc()});
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.id==="reset"){if(b.dataset.s){S=def();render();b.textContent="Kembalikan ke contoh awal";delete b.dataset.s}else{b.dataset.s=1;b.textContent="Tekan sekali lagi untuk menghapus semua isian"}return}
+ const a=(b.dataset.act||"").split(":");if(!a[0])return;
+ if(a[0]==="addRoom")S.hotels[a[1]].rooms.push({t:4,n:1,p:0});
+ if(a[0]==="delRoom")S.hotels[a[1]].rooms.splice(+a[2],1);
+ if(a[0]==="addItem")S.items.push({n:"Item baru",p:0,c:"SAR",b:"grup",q:1,adv:0,opt:false});
+ if(a[0]==="delItem")S.items.splice(+a[1],1);
+ render()});
+const LOGO_URL="logo.png";
+(function(){const i=new Image();i.onload=()=>{try{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);LOGO={u:c.toDataURL("image/png"),r:c.height/c.width}}catch(e){}};i.src=LOGO_URL})();
+(async()=>{try{DL=window.claude?await claude.use("downloads"):{save:async({filename:f,data:b})=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f;document.body.appendChild(a);a.click();a.remove()}}}catch(e){}const m=$("#pdfmsg");if(m&&!DL)m.textContent="Simpan PDF hanya tersedia saat halaman dibuka di akun claude.ai Anda."})();
+const UP=s=>String(s).toUpperCase(),U=v=>"USD "+(Math.round(v*100)/100).toLocaleString("en-US"),RN={1:"SINGLE",2:"DOUBLE",3:"TRIPLE",4:"QUAD"};
+function makePdf(no){
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,X=20,TW=170,H=S.hotels,mk=H.mk,md=H.md;let y=14;const T=(t,x,yy,o)=>d.text(t,x,yy,o);
+ if(LOGO){const w=46;d.addImage(LOGO.u,"PNG",(W-w)/2,y,w,w*LOGO.r);y+=w*LOGO.r+8}
+ else{d.setFont("times","normal");d.setFontSize(22);T("TARHEEB",W/2,y+8,{align:"center",charSpace:3});d.setFont("helvetica","normal");d.setFontSize(6.5);T("HARAMAIN HOSPITALITY",W/2,y+13,{align:"center",charSpace:1.5});y+=22}
+ const row=(cs,fill)=>{d.setFontSize(8.5);const h=Math.max(...cs.map(c=>{d.setFont("helvetica",c.b?"bold":"normal");return d.splitTextToSize(c.t,c.w-4).length}))*4+4;let x=X;
+  cs.forEach(c=>{if(fill){d.setFillColor(242,242,242);d.rect(x,y,c.w,h,"FD")}else d.rect(x,y,c.w,h);d.setFont("helvetica",c.b?"bold":"normal");const ls=d.splitTextToSize(c.t,c.w-4);ls.forEach((l,i)=>T(l,x+c.w/2,y+h/2-(ls.length-1)*2+1.1+i*4,{align:"center"}));x+=c.w});y+=h};
+ const types=[...new Set([...mk.rooms,...md.rooms].filter(r=>r.n>0).map(r=>r.t))].sort((a,b)=>b-a).map(t=>RN[t]).join(" / ");
+ const rooms=mk.rooms.filter(r=>r.n>0).map(r=>r.n+" KAMAR "+RN[r.t]).join(" + ");
+ if(no){d.setFont("helvetica","normal");d.setFontSize(9);T("Nomor: "+no,X,y+2);y+=6}
+ row([{t:UP(S.title),w:TW,b:1}]);row([{t:"PAKET GRUP UMROH "+R.pax+" PAX",w:TW,b:1}]);
+ row([{t:"MADINAH "+md.nights+" MALAM + MAKKAH "+mk.nights+" MALAM ("+types+")",w:TW,b:1}]);
+ row([{t:"HOTEL MADINAH "+md.nights+"N",w:57,b:1},{t:"HOTEL MEKKAH "+mk.nights+"N",w:57,b:1},{t:"HARGA (USD / PAX)",w:56,b:1}],1);
+ row([{t:UP(S.mdOpt||md.name),w:57},{t:UP(S.mkOpt||mk.name),w:57},{t:U(R.pp)+" / PAX",w:56,b:1}]);
+ row([{t:"TOTAL GRUP "+R.pax+" PAX",w:114,b:1},{t:U(R.tot),w:56,b:1}]);
+ R.add.forEach(a=>row([{t:"ADD-ON (OPSIONAL): "+UP(a[0]),w:114,b:1},{t:U(a[1])+" / PAX",w:56,b:1}]));
+ const sec=(t,a)=>{y+=7;if(y>268){d.addPage();y=20}d.setFont("helvetica","bold");d.setFontSize(9.5);T(t,X,y);y+=6;d.setFont("helvetica","normal");d.setFontSize(9);
+  a.forEach(l=>{const ind=l.charAt(0)===" "?6:0;d.splitTextToSize(UP(l.trim()),TW-ind).forEach(s=>{if(y>284){d.addPage();y=20}T(s,X+ind,y);y+=4.6})})};
+ const ln=t=>String(t).split(NL).filter(l=>l.trim());
+ const hl=["HOTEL MADINAH "+md.nights+" MALAM "+S.meal+": "+(S.mdOpt||md.name),"HOTEL MEKKAH "+mk.nights+" MALAM "+S.meal+": "+(S.mkOpt||mk.name)];
+ sec("FASILITAS TERMASUK (INCLUDE):",ln(S.inc).flatMap(l=>l.trim()==="{HOTEL}"?hl:[l]));
+ sec("TIDAK TERMASUK (EXCLUDE):",ln(S.exc));
+ sec("CATATAN:",["Harga tertera untuk grup "+R.pax+" pax ("+rooms+")",...ln(S.notes),"Harga mengikat ketika sudah ada pembayaran DP min "+S.dp+"%"]);
+ return d.output("blob")}
+$("#pdf").addEventListener("click",()=>{const m=$("#pdfmsg");if(!DL){m.textContent="Simpan PDF hanya tersedia saat halaman dibuka di akun claude.ai Anda.";return}
+ let b;try{b=makePdf()}catch(e){m.textContent="PDF gagal dibuat. Muat ulang halaman lalu coba lagi.";return}
+ DL.save({filename:"Penawaran-"+(S.name||"Paket-LA").replace(/[^A-Za-z0-9-]+/g,"-")+".pdf",data:b}).then(()=>{m.textContent="PDF tersimpan."},e=>{m.textContent=e&&e.code==="declined"?"Penyimpanan dibatalkan.":"PDF gagal disimpan."})});
+window.LA={get:()=>S,load:o=>{S=Object.assign(def(),o);save();render()},pdf:no=>makePdf(no),R:()=>R};
+if(window.parent!==window){const b=document.getElementById("pdf");if(b)b.closest("section").hidden=true}
+render();
+</script>
+</body>
+</html>
