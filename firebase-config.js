@@ -1,4 +1,4 @@
-extra const firebaseConfig = {
+export const firebaseConfig = {
   apiKey: "AIzaSyCPLoNgh0mHQun3dkcrFxebzz98YyoJOGM",
   authDomain: "dashboard-tarheeb.firebaseapp.com",
   projectId: "dashboard-tarheeb",
