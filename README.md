@@ -28,6 +28,8 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 
 - **Rekap Dokumen**: daftar semua dokumen bernomor (invoice, tanda terima, MoU, penawaran) dengan pencarian nomor atau nama travel, filter jenis, tanggal, nominal, dan status. Tombol **Buka** membuka ulang dokumennya.
 
+- **Ikon aplikasi**: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, dan `manifest.webmanifest` membuat ikon Tarheeb muncul saat dashboard ditambahkan ke Layar Utama.
+
 ## Mode demo
 Tanpa konfigurasi, dashboard langsung jalan dan menyimpan data di browser perangkat (localStorage).
 
