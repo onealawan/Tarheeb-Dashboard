@@ -1,11 +1,8 @@
-// Ganti nilai di bawah dengan konfigurasi Web App dari Firebase Console
-// (Project settings > General > Your apps > SDK setup and configuration).
-// Selama apiKey masih "ISI-...", dashboard berjalan di MODE DEMO (data tersimpan di browser).
-export const firebaseConfig = {
-  apiKey: "ISI-API-KEY",
-  authDomain: "ISI-PROJECT-ID.firebaseapp.com",
-  projectId: "ISI-PROJECT-ID",
-  storageBucket: "ISI-PROJECT-ID.appspot.com",
-  messagingSenderId: "ISI",
-  appId: "ISI"
-};
+extra const firebaseConfig = {
+  apiKey: "AIzaSyCPLoNgh0mHQun3dkcrFxebzz98YyoJOGM",
+  authDomain: "dashboard-tarheeb.firebaseapp.com",
+  projectId: "dashboard-tarheeb",
+  storageBucket: "dashboard-tarheeb.firebasestorage.app",
+  messagingSenderId: "966223084756",
+  appId: "1:966223084756:web:00ba3d028170f5afde0f41",
+  measurementId: "G-3DJQPCR059"
