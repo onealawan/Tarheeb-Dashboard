@@ -39,7 +39,7 @@ service cloud.firestore {
     }
     // hitung, biaya, notafoto, calon, tagihan, dll. hanya untuk admin (aturan di bawah)
     match /{coll}/{doc} {
-      allow read: if staff() && coll in ['jadwal', 'petugas', 'vendor', 'travel'];
+      allow read: if staff() && coll in ['jadwal', 'petugas', 'vendor', 'travel', 'panduan'];
       allow read, write: if admin();
     }
   }

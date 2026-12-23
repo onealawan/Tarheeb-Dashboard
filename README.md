@@ -50,6 +50,8 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 - **Beranda:** status pekerjaan per grup dari Checklist, langsung diperbarui.
 - **Tautan PIC (`pantau.html`):** dibuat per grup dari Beranda, tanpa login, tanpa harga dan data internal, bisa dicabut.
 - **Foto untuk PIC:** hanya di tugas penting (jemput, bagasi, konsumsi, check-in hotel, check-in pulang). Langsung tampil di tautan PIC dan bisa ditarik. Foto lain, nota, dan catatan tetap internal.
+- **Contoh halaman pantau:** `pantau.html#contoh`, data fiktif untuk presentasi ke calon customer. Fotonya di `contoh-foto.json`.
+- **SOP, Formulir Data, Profil:** bisa diubah admin dan disimpan sebagai versi resmi (koleksi `panduan`). Petugas hanya membaca SOP. Editor: `naskah.js` dan `naskah.css`.
 - **Pengaturan > Bersihkan & Cadangkan:** hapus data percobaan, unduh dan pulihkan cadangan.
 
 ## Mode demo
