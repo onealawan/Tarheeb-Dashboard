@@ -118,9 +118,9 @@ function calc(){
   h.rooms.forEach((r,i)=>{const bp=buf(r.p);sar+=r.n*bp*h.nights;cap+=r.n*r.t;const e=$(`#bp-${id}-${i}`);if(e)e.textContent=r.p?`Harga budget ${bp} SAR / malam`:""});
   const u=sar/S.sar;cost+=u;adv+=u*S.hotelAdv/100;L.push([`${nm}${h.name?" ("+esc(h.name)+")":""}`,u]);
   const c=$(`#cap-${id}`);if(c){c.className="note "+(cap<pax?"warn":"");c.textContent=cap<pax?`Kapasitas kamar ${cap} pax, kurang dari ${pax} pax.`:`Kapasitas kamar ${cap} pax untuk ${pax} pax.`}}
- let add=[],addCost=0;R={add:[]};
+ let add=[],addCost=0;R={add:[],rows:L.map((r,i)=>[(i?'Hotel Madinah ':'Hotel Makkah ')+(i?S.hotels.md.name:S.hotels.mk.name),r[1]])};
  S.items.forEach((it,i)=>{const u=toUsd(it.p*it.q*(it.b==="pax"?pax:1),it.c);const e=$(`#ip-${i}`);if(e)e.textContent=`Total ${usd(u)}`;
-  if(it.opt){add.push([esc(it.n),u,it.n]);addCost+=u}else{cost+=u;adv+=u*it.adv/100;L.push([esc(it.n),u])}});
+  if(it.opt){add.push([esc(it.n),u,it.n]);addCost+=u}else{cost+=u;adv+=u*it.adv/100;L.push([esc(it.n),u]);R.rows.push([it.n,u])}});
  const cpp=pax?cost/pax:0;let raw=S.mode==="profit"?cpp+S.val:S.mode==="margin"?cpp/(1-Math.min(S.val,99)/100):S.val;
  const st=S.step>0&&S.mode!=="manual"?S.step:0;const pp=st?Math.ceil(raw/st-1e-9)*st:raw;
  const tot=pp*pax,prof=tot-cost,mg=tot?prof/tot*100:0,dpMin=tot?adv/tot*100:0,dpAmt=tot*S.dp/100,gap=adv-dpAmt;
@@ -130,7 +130,7 @@ function calc(){
  if(add.length){h+=`<h2 style="margin-top:16px">Add-on opsional</h2><table>`+add.map(a=>{const ap=pax?Math.ceil((a[1]/pax+S.addProfit)/(S.step||1)-1e-9)*(S.step||1):0;R.add.push([a[2],ap]);return `<tr><td>${a[0]}<span class="sm">Biaya ${usd(pax?a[1]/pax:0)} per pax</span></td><td>${usd(ap)}<span class="sm">harga jual per pax</span></td></tr>`}).join("")+`</table>`}
  h+=`<h2 style="margin-top:16px">Kebutuhan DP</h2><table><tr><td>Dana yang harus dibayar di muka</td><td>${both(adv)}</td></tr><tr><td>DP minimal dari harga jual</td><td><b>${dpMin.toFixed(1)}%</b></td></tr><tr><td>DP klien ${S.dp}%</td><td>${both(dpAmt)}</td></tr><tr><td>${gap>0?"Kurang (perlu talangan)":"Sisa setelah bayar di muka"}</td><td class="${gap>0?"warn":"ok"}">${both(Math.abs(gap))}</td></tr></table>`;
  $("#out").innerHTML=h;
- R.pp=pp;R.tot=tot;R.pax=pax;$("#b1").textContent=usd(pp);$("#b2").textContent=usd(prof);$("#b3").textContent=dpMin.toFixed(1)+"%";
+ R.mg=mg;R.pp=pp;R.tot=tot;R.pax=pax;$("#b1").textContent=usd(pp);$("#b2").textContent=usd(prof);$("#b3").textContent=dpMin.toFixed(1)+"%";
  save()}
 document.addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;const t=e.target;
  let v=t.type==="checkbox"?t.checked:t.type==="number"?(parseFloat(t.value)||0):t.value;

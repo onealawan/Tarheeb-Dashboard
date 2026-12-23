@@ -34,6 +34,15 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 - **Paket LA**: Kalkulator Paket LA (`la.html`) bisa disimpan per customer (Travel atau Private), dijadikan penawaran PDF bernomor, dan otomatis masuk Dokumen Tersimpan. Jadwal jenis Paket LA mengikuti isi kalkulator (hotel, malam, kamar, layanan).
 - **Penomoran**: format `001/INV/THH/XII/2026` (urutan di depan). Kode: INV, TTP (tanda terima), MOU, PNW. Setiap nomor tercatat otomatis di Rekap Dokumen.
 
+## Sistem terhubung (23 Desember 2026)
+- **WAJIB saat memperbarui:** tempel ulang isi `firestore-rules.txt` di Firebase > Firestore > Rules, lalu Publish. Tanpa ini petugas tidak bisa memakai Checklist.
+- **Kalkulator:** Simpan hitungan, lalu Jadikan Deal untuk membuat jadwal dan tagihan. Tarif terkunci saat deal.
+- **Peringatan margin:** target Handling dan Paket LA diatur di Tarif & asumsi > Umum.
+- **Checklist:** diisi petugas, dengan foto, jam, dan catatan.
+- **Keuangan:** Tagihan, Biaya & Profit, Pembayaran, Laporan (PDF).
+- **Customer:** Data Travel dan Calon Customer.
+- Koleksi baru: `hitung`, `biaya`, `notafoto`, `calon` (khusus admin), `ceklis`, `buktifoto` (admin dan petugas).
+
 ## Mode demo
 Tanpa konfigurasi, dashboard langsung jalan dan menyimpan data di browser perangkat (localStorage).
 
