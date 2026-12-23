@@ -46,6 +46,10 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 - **Customer:** Data Travel dan Calon Customer.
 - Koleksi baru: `hitung`, `biaya`, `notafoto`, `calon` (khusus admin), `ceklis`, `buktifoto` (admin dan petugas).
 
+- **Beranda:** status pekerjaan per grup dari Checklist, langsung diperbarui.
+- **Tautan PIC (`pantau.html`):** dibuat per grup dari Beranda, tanpa login, tanpa harga dan data internal, bisa dicabut.
+- **Pengaturan > Bersihkan & Cadangkan:** hapus data percobaan, unduh dan pulihkan cadangan.
+
 ## Mode demo
 Tanpa konfigurasi, dashboard langsung jalan dan menyimpan data di browser perangkat (localStorage).
 
