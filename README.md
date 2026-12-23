@@ -37,7 +37,10 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 ## Sistem terhubung (23 Desember 2026)
 - **WAJIB saat memperbarui:** tempel ulang isi `firestore-rules.txt` di Firebase > Firestore > Rules, lalu Publish. Tanpa ini petugas tidak bisa memakai Checklist.
 - **Kalkulator:** Simpan hitungan, lalu Jadikan Deal untuk membuat jadwal dan tagihan. Tarif terkunci saat deal.
-- **Peringatan margin:** target Handling dan Paket LA diatur di Tarif & asumsi > Umum.
+- **Standar:** untung minimal SAR 2.500 per grup, DP minimal 50%, 1 muthowwif per bus, tarif dicek ulang tiap 14 hari (Tarif & asumsi > Umum).
+- **Gerbang deal:** semua pemeriksaan wajib dicentang; peringatan merah wajib diberi alasan dan tercatat.
+- **Harga penawaran dan MoU** selalu diambil dari tabel range di Kalkulator.
+- **Vendor:** posisi Utama/Cadangan, izin, dan tanggal harga dicek.
 - **Checklist:** diisi petugas, dengan foto, jam, dan catatan.
 - **Keuangan:** Tagihan, Biaya & Profit, Pembayaran, Laporan (PDF).
 - **Customer:** Data Travel dan Calon Customer.
