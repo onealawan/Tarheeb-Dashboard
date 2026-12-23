@@ -12,6 +12,11 @@ service cloud.firestore {
       allow create: if request.auth != null && request.auth.uid == uid && request.resource.data.role == 'pending';
       allow update, delete: if admin();
     }
+    function tokenPic(j) { return get(/databases/$(database)/documents/jadwal/$(j)).data.pantau; }
+    function picAktif(j) {
+      return tokenPic(j) != ''
+        && get(/databases/$(database)/documents/pantau/$(tokenPic(j))).data.exp > request.time.toMillis();
+    }
     // Checklist lapangan: petugas boleh membaca dan mengisi atas nama akunnya sendiri
     match /ceklis/{id} {
       allow read: if staff();
@@ -25,6 +30,12 @@ service cloud.firestore {
     match /pantau/{id} {
       allow get: if resource.data.exp > request.time.toMillis();
       allow update: if staff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'upd']);
+    }
+    // Foto penting untuk PIC: hanya terbuka selama tautan pantau grupnya aktif
+    match /pantaufoto/{id} {
+      allow get: if staff() || picAktif(resource.data.jadwal);
+      allow create: if staff() && request.resource.data.d is string && request.resource.data.d.size() < 900000;
+      allow delete: if staff();
     }
     // hitung, biaya, notafoto, calon, tagihan, dll. hanya untuk admin (aturan di bawah)
     match /{coll}/{doc} {
