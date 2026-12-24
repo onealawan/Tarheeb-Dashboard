@@ -145,12 +145,12 @@ document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)r
  if(a[0]==="delItem")S.items.splice(+a[1],1);
  render()});
 const LOGO_URL="logo.png";
-(function(){const i=new Image();i.onload=()=>{try{const c=document.createElement("canvas");c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext("2d").drawImage(i,0,0);LOGO={u:c.toDataURL("image/png"),r:c.height/c.width}}catch(e){}};i.src=LOGO_URL})();
+(function(){const i=new Image();i.onload=()=>{try{const c=document.createElement("canvas");const z=Math.min(1,640/i.naturalWidth);c.width=Math.round(i.naturalWidth*z);c.height=Math.round(i.naturalHeight*z);c.getContext("2d").drawImage(i,0,0,c.width,c.height);LOGO={u:c.toDataURL("image/png"),r:c.height/c.width}}catch(e){}};i.src=LOGO_URL})();
 (async()=>{try{DL=window.claude?await claude.use("downloads"):{save:async({filename:f,data:b})=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=f;document.body.appendChild(a);a.click();a.remove()}}}catch(e){}const m=$("#pdfmsg");if(m&&!DL)m.textContent="Simpan PDF hanya tersedia saat halaman dibuka di akun claude.ai Anda."})();
 const UP=s=>String(s).toUpperCase(),U=v=>"USD "+(Math.round(v*100)/100).toLocaleString("en-US"),RN={1:"SINGLE",2:"DOUBLE",3:"TRIPLE",4:"QUAD"};
 function makePdf(no){
- const d=new window.jspdf.jsPDF({unit:"mm",format:"a4"}),W=210,X=20,TW=170,H=S.hotels,mk=H.mk,md=H.md;let y=14;const T=(t,x,yy,o)=>d.text(t,x,yy,o);
- if(LOGO){const w=46;d.addImage(LOGO.u,"PNG",(W-w)/2,y,w,w*LOGO.r);y+=w*LOGO.r+8}
+ const d=new window.jspdf.jsPDF({unit:"mm",format:"a4",compress:true}),W=210,X=20,TW=170,H=S.hotels,mk=H.mk,md=H.md;let y=14;const T=(t,x,yy,o)=>d.text(t,x,yy,o);
+ if(LOGO){const w=46;d.addImage(LOGO.u,"PNG",(W-w)/2,y,w,w*LOGO.r,undefined,"MEDIUM");y+=w*LOGO.r+8}
  else{d.setFont("times","normal");d.setFontSize(22);T("TARHEEB",W/2,y+8,{align:"center",charSpace:3});d.setFont("helvetica","normal");d.setFontSize(6.5);T("HARAMAIN HOSPITALITY",W/2,y+13,{align:"center",charSpace:1.5});y+=22}
  const row=(cs,fill)=>{d.setFontSize(8.5);const h=Math.max(...cs.map(c=>{d.setFont("helvetica",c.b?"bold":"normal");return d.splitTextToSize(c.t,c.w-4).length}))*4+4;let x=X;
   cs.forEach(c=>{if(fill){d.setFillColor(242,242,242);d.rect(x,y,c.w,h,"FD")}else d.rect(x,y,c.w,h);d.setFont("helvetica",c.b?"bold":"normal");const ls=d.splitTextToSize(c.t,c.w-4);ls.forEach((l,i)=>T(l,x+c.w/2,y+h/2-(ls.length-1)*2+1.1+i*4,{align:"center"}));x+=c.w});y+=h};
