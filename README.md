@@ -31,6 +31,8 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 - **Ikon aplikasi**: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, dan `manifest.webmanifest` membuat ikon Tarheeb muncul saat dashboard ditambahkan ke Layar Utama.
 
 - **Menu lebih ringkas**: Kalkulator (Handling, Paket LA), Template (Penawaran, Invoice, MoU, Tanda Terima), dan Dokumen (Tersimpan, Rekap) dijadikan satu menu dengan tab.
+- **Koper**: daftar koper per grup, label QR (8 per A4), scan kamera, dan jumlah koper di halaman pantau. File: `koper.html` (halaman yang dibuka QR), `jsqr.js` (pembaca QR), `qrcode.js` (pembuat QR). Data di koleksi `koper`; perlu Firestore Rules terbaru.
+- **Hotel Private**: Kalkulator handling hotel per kamar (tarif dasar + tambahan kamar), dengan PDF internal, penawaran bernomor, dan Jadikan Deal. Tarif khususnya disimpan di koleksi `tarif` (bagian `h`); tarif petugas, bellboy, Zamzam, dan kurs sama dengan kalkulator Handling.
 - **Paket LA**: Kalkulator Paket LA (`la.html`) bisa disimpan per customer (Travel atau Private), dijadikan penawaran PDF bernomor, dan otomatis masuk Dokumen Tersimpan. Jadwal jenis Paket LA mengikuti isi kalkulator (hotel, malam, kamar, layanan).
 - **Penomoran**: format `001/INV/THH/XII/2026` (urutan di depan). Kode: INV, TTP (tanda terima), MOU, PNW. Setiap nomor tercatat otomatis di Rekap Dokumen.
 

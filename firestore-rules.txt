@@ -29,13 +29,19 @@ service cloud.firestore {
     // Tautan pantau PIC travel: hanya bisa dibuka dengan ID acak 32 karakter, tidak bisa dicari/didaftar
     match /pantau/{id} {
       allow get: if resource.data.exp > request.time.toMillis();
-      allow update: if staff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'upd']);
+      allow update: if staff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'kp', 'upd']);
     }
     // Foto penting untuk PIC: hanya terbuka selama tautan pantau grupnya aktif
     match /pantaufoto/{id} {
       allow get: if staff() || picAktif(resource.data.jadwal);
       allow create: if staff() && request.resource.data.d is string && request.resource.data.d.size() < 900000;
       allow delete: if staff();
+    }
+    // Koper jamaah: petugas membaca dan mencatat scan/catatan atas nama akunnya; daftar dan data jamaah hanya diubah admin
+    match /koper/{id} {
+      allow read: if staff();
+      allow update: if staff() && request.resource.data.oleh == request.auth.token.email
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'cat', 'oleh', 'upd']);
     }
     // hitung, biaya, notafoto, calon, tagihan, dll. hanya untuk admin (aturan di bawah)
     match /{coll}/{doc} {
