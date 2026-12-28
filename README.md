@@ -17,7 +17,7 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 
 - **Keuangan**: tagihan per jadwal, status DP dan pelunasan, sisa tagihan, modal aktual, profit.
 - **Pengingat** 7 hari ke depan di Beranda (petugas, itinerary, vendor, DP, pelunasan).
-- **Peran pengguna**: admin (akses penuh) dan petugas (hanya Beranda dan Penjadwalan, tanpa tarif/harga). Admin pertama: masuk sekali, lalu ubah `role` di Firestore (koleksi `users`) dari `pending` menjadi `admin`. Aturan baru ada di `firestore-rules.txt` dan wajib ditempel ulang di tab Rules.
+- **Peran pengguna** (Pengaturan > Pengguna): **Pemilik** (tersimpan sebagai `admin`, akses penuh), **Admin** (`operasional`: jadwal, petugas, vendor, checklist, koper, travel, tagihan, dokumen; tanpa modal, profit, dan hapus data), **Petugas** (`petugas`). Pemilik pertama: masuk sekali, lalu ubah `role` di Firestore (koleksi `users`) dari `pending` menjadi `admin`. Modal manual disimpan di koleksi `modal`, harga jual untuk Admin di `jual`.
 
 - **Terintegrasi dengan template**: tombol **Invoice** di Keuangan serta **MoU** dan **Penawaran** di Data Travel mengisi template otomatis dari data dashboard. Tombol **Kirim ke customer** menyiapkan PDF lalu membuka menu bagikan (WhatsApp, dan lain-lain) di iPad atau HP.
 
@@ -31,6 +31,7 @@ Dashboard internal Tarheeb Haramain Hospitality: Beranda, Penjadwalan (Jadwal le
 - **Ikon aplikasi**: `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, dan `manifest.webmanifest` membuat ikon Tarheeb muncul saat dashboard ditambahkan ke Layar Utama.
 
 - **Menu lebih ringkas**: Kalkulator (Handling, Paket LA), Template (Penawaran, Invoice, MoU, Tanda Terima), dan Dokumen (Tersimpan, Rekap) dijadikan satu menu dengan tab.
+- **Kontak Admin** (Pengaturan > Kontak Admin): nama dan nomor WhatsApp yang tampil di dokumen, label, halaman pantau, dan halaman koper. Data di `publik/kontak` (bisa dibaca publik); perlu Firestore Rules terbaru.
 - **Koper**: daftar koper per grup, label QR (8 per A4), scan kamera, dan jumlah koper di halaman pantau. File: `koper.html` (halaman yang dibuka QR), `jsqr.js` (pembaca QR), `qrcode.js` (pembuat QR). Data di koleksi `koper`; perlu Firestore Rules terbaru.
 - **Hotel Private**: Kalkulator handling hotel per kamar (tarif dasar + tambahan kamar), dengan PDF internal, penawaran bernomor, dan Jadikan Deal. Tarif khususnya disimpan di koleksi `tarif` (bagian `h`); tarif petugas, bellboy, Zamzam, dan kurs sama dengan kalkulator Handling.
 - **Paket LA**: Kalkulator Paket LA (`la.html`) bisa disimpan per customer (Travel atau Private), dijadikan penawaran PDF bernomor, dan otomatis masuk Dokumen Tersimpan. Jadwal jenis Paket LA mengikuti isi kalkulator (hotel, malam, kamar, layanan).

@@ -5,8 +5,10 @@ service cloud.firestore {
       return exists(/databases/$(database)/documents/users/$(request.auth.uid))
         ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role : 'none';
     }
+    // Peran tersimpan: 'admin' = Pemilik (akses penuh), 'operasional' = Admin, 'petugas' = Petugas
     function admin() { return request.auth != null && role() == 'admin'; }
-    function staff() { return request.auth != null && (role() == 'admin' || role() == 'petugas'); }
+    function ops() { return request.auth != null && role() in ['admin', 'operasional']; }
+    function staff() { return request.auth != null && role() in ['admin', 'operasional', 'petugas']; }
     match /users/{uid} {
       allow read: if request.auth != null && (request.auth.uid == uid || admin());
       allow create: if request.auth != null && request.auth.uid == uid && request.resource.data.role == 'pending';
@@ -30,6 +32,7 @@ service cloud.firestore {
     match /pantau/{id} {
       allow get: if resource.data.exp > request.time.toMillis();
       allow update: if staff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'kp', 'upd']);
+      allow create, update, delete: if ops();
     }
     // Foto penting untuk PIC: hanya terbuka selama tautan pantau grupnya aktif
     match /pantaufoto/{id} {
@@ -37,15 +40,22 @@ service cloud.firestore {
       allow create: if staff() && request.resource.data.d is string && request.resource.data.d.size() < 900000;
       allow delete: if staff();
     }
-    // Koper jamaah: petugas membaca dan mencatat scan/catatan atas nama akunnya; daftar dan data jamaah hanya diubah admin
+    // Koper jamaah: petugas membaca dan mencatat scan/catatan atas nama akunnya; daftar dan data jamaah hanya diubah Admin dan Pemilik
     match /koper/{id} {
       allow read: if staff();
       allow update: if staff() && request.resource.data.oleh == request.auth.token.email
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['s', 'cat', 'oleh', 'upd']);
+      allow create, update, delete: if ops();
     }
-    // hitung, biaya, notafoto, calon, tagihan, dll. hanya untuk admin (aturan di bawah)
+    // Kontak admin: nama dan nomor WhatsApp yang memang ditampilkan ke publik (halaman pantau dan koper)
+    match /publik/{id} {
+      allow get: if id == 'kontak';
+    }
+    // hitung, biaya, tarif, modal, la, notafoto, calon, konten, dll. hanya untuk Pemilik (aturan di bawah)
     match /{coll}/{doc} {
-      allow read: if staff() && coll in ['jadwal', 'petugas', 'vendor', 'travel', 'panduan'];
+      allow read: if staff() && coll in ['jadwal', 'petugas', 'vendor', 'travel', 'panduan', 'publik'];
+      allow read: if ops() && coll in ['tagihan', 'dokumen', 'nomor', 'jual'];
+      allow create, update: if ops() && coll in ['jadwal', 'petugas', 'vendor', 'travel', 'tagihan', 'dokumen', 'nomor'];
       allow read, write: if admin();
     }
   }
