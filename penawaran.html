@@ -50,13 +50,13 @@ table{width:100%;border-collapse:collapse;margin:6px 0}th{background:#3b2616;col
 <p class="lt" style="text-align:left;font-size:14px;margin-top:12px">C. Layanan Tambahan (Add-on)</p>
 <table><thead><tr><th style="width:32%">Layanan Tambahan</th><th style="width:30%">Harga</th><th>Keterangan</th></tr></thead><tbody id="addon"><tr><td>Gaji Muthowwif</td><td><b>SAR 250</b> per orang per hari</td><td>Jumlah muthowwif dan harinya mengikuti program rombongan</td></tr><tr><td>Penyambutan Arab Badui</td><td><b>SAR 450</b> per bus</td><td>Dihitung menurut jumlah bus rombongan</td></tr></tbody></table>
 <div id="rinci"></div>
-<div class="utuh" style="background:#f1e9dc;border-left:4px solid #8a6a2f;padding:8px 12px;margin-top:10px"><b style="color:#8a6a2f">Catatan</b><ol><li>Penawaran berlaku sampai tanggal di atas. Setelah itu, mohon minta penawaran terbaru.</li><li>Harga disusun menurut tarif resmi di Arab Saudi pada tanggal penawaran. Jika tarif atau aturan resmi berubah, kami memberi tahu beserta rinciannya, dan harga disesuaikan sebesar selisih nyata.</li><li>DP minimal 50%. Jadwal dikunci setelah DP diterima.</li><li>Harga paket belum termasuk transportasi bus dan layanan tambahan di bagian C. Rombongan di atas 100 pax atau di bawah 36 pax dihitung tersendiri.</li><li>Harga di atas hanya berlaku khusus untuk <span class="ph">[NAMA TRAVEL]</span>.</li><li>Silakan hubungi kami jika ada pertanyaan lebih lanjut atau ingin menyesuaikan item paket dengan kebutuhan jamaah.</li></ol></div>
+<div class="utuh" style="background:#f1e9dc;border-left:4px solid #8a6a2f;padding:8px 12px;margin-top:10px"><b style="color:#8a6a2f">Catatan</b><ol><li>Penawaran berlaku sampai tanggal di atas. Setelah itu, mohon minta penawaran terbaru.</li><li>Harga disusun menurut tarif resmi di Arab Saudi pada tanggal penawaran. Jika tarif atau aturan resmi berubah, kami memberi tahu beserta rinciannya, dan harga disesuaikan sebesar selisih nyata.</li><li>DP minimal 50%. Jadwal dikunci setelah DP diterima.</li><li>Harga paket belum termasuk transportasi bus dan layanan tambahan di bagian C. Jumlah pax di luar daftar bagian A dihitung tersendiri.</li><li>Harga di atas hanya berlaku khusus untuk <span class="ph">[NAMA TRAVEL]</span>.</li><li>Silakan hubungi kami jika ada pertanyaan lebih lanjut atau ingin menyesuaikan item paket dengan kebutuhan jamaah.</li></ol></div>
 <p class="c" style="margin-top:12px;color:#8a6a2f">Tarheeb Haramain Hospitality | +62 82287224886 (Admin Tarheeb)</p>
 </div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),K='penawaran_tarheeb_v4';
+const $=s=>document.querySelector(s),K='penawaran_tarheeb_v5';
 function fit(){const w=$('#wrap'),p=$('#paper'),s=Math.min(1,w.clientWidth/794);p.style.transform=s<1?'scale('+s+')':'';w.style.height=(p.offsetHeight*s)+'px'}
 function save(){try{localStorage.setItem(K,$('#paper').innerHTML)}catch(e){}}
 try{const v=localStorage.getItem(K);if(v)$('#paper').innerHTML=v}catch(e){}
