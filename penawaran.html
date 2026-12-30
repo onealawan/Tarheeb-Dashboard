@@ -35,6 +35,7 @@ ol{margin:2px 0;padding-left:22px}ol.a{list-style:lower-alpha}
 table{width:100%;border-collapse:collapse;margin:6px 0}th{background:#3b2616;color:#f6ebd2;font-size:12px;padding:7px;text-align:left}td{padding:7px;border-bottom:1px solid #ddd1b8}
 @media print{html{padding:0}.np,#bar,body::before{display:none!important}body{background:#fff}#wrap{max-width:none;margin:0}#paper{transform:none!important;width:auto;min-height:0;padding:0;box-shadow:none}.ph{background:none}@page{size:A4;margin:14mm}}
 .cap .np{display:none!important}.cap .ph{background:none!important}.cap #paper{padding-top:0;padding-bottom:0}
+.rapat td{padding-top:5px!important;padding-bottom:5px!important}
 </style>
 </head>
 <body>
@@ -46,7 +47,7 @@ table{width:100%;border-collapse:collapse;margin:6px 0}th{background:#3b2616;col
 <p class="lt" style="text-align:left;font-size:14px">A. Paket Full Handling Umroh Group: Daftar Harga</p>
 <table><thead><tr><th>Jumlah Peserta</th><th>Harga per Pax</th><th>Total per Rombongan</th></tr></thead><tbody id="harga"><tr><td>36 - 50 pax</td><td><b>USD 90</b></td><td>USD 3.240 - 4.500</td></tr><tr><td>51 - 70 pax</td><td><b>USD 90</b></td><td>USD 4.590 - 6.300</td></tr><tr><td>71 - 90 pax</td><td><b>USD 80</b></td><td>USD 5.680 - 7.200</td></tr><tr><td>91 - 100 pax</td><td><b>USD 70</b></td><td>USD 6.370 - 7.000</td></tr></tbody></table>
 <p class="lt" style="text-align:left;font-size:14px;margin-top:12px">B. Fasilitas yang Termasuk</p>
-<ol style="columns:2;column-gap:24px"><li>Handling bandara (kedatangan &amp; kepulangan)</li><li>Sambutan di bandara (air Zamzam kemasan botol &amp; kurma)</li><li>Porter bandara (keberangkatan &amp; kepulangan)</li><li>Tip driver (untuk 5 trip)</li><li>Nasi box menu Indonesia</li><li>Handling hotel (Makkah &amp; Madinah)</li><li>Tip bellboy hotel (Makkah &amp; Madinah)</li><li>Snack untuk 4 trip</li><li>Air Zamzam untuk kepulangan</li><li>Muthowwifah Raudhoh</li><li>Albaik untuk kepulangan</li><li><b>FREE</b> Transmitter Umroh 3x</li></ol>
+<ol id="fas" style="columns:2;column-gap:24px"><li>Handling bandara (kedatangan &amp; kepulangan)</li><li>Sambutan di bandara (air Zamzam kemasan botol &amp; kurma)</li><li>Porter bandara (keberangkatan &amp; kepulangan)</li><li>Tip driver (untuk 5 trip)</li><li>Nasi box menu Indonesia</li><li>Handling hotel (Makkah &amp; Madinah)</li><li>Tip bellboy hotel (Makkah &amp; Madinah)</li><li>Snack untuk 4 trip</li><li>Air Zamzam untuk kepulangan</li><li>Muthowwifah Raudhoh</li><li>Albaik untuk kepulangan</li><li><b>FREE</b> Transmitter Umroh 3x</li></ol>
 <p class="lt" style="text-align:left;font-size:14px;margin-top:12px">C. Layanan Tambahan (Add-on)</p>
 <table><thead><tr><th style="width:32%">Layanan Tambahan</th><th style="width:30%">Harga</th><th>Keterangan</th></tr></thead><tbody id="addon"><tr><td>Gaji Muthowwif</td><td><b>SAR 250</b> per orang per hari</td><td>Jumlah muthowwif dan harinya mengikuti program rombongan</td></tr><tr><td>Penyambutan Arab Badui</td><td><b>SAR 450</b> per bus</td><td>Dihitung menurut jumlah bus rombongan</td></tr></tbody></table>
 <div id="rinci"></div>
@@ -56,7 +57,7 @@ table{width:100%;border-collapse:collapse;margin:6px 0}th{background:#3b2616;col
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
-const $=s=>document.querySelector(s),K='penawaran_tarheeb_v5';
+const $=s=>document.querySelector(s),K='penawaran_tarheeb_v6';
 function fit(){const w=$('#wrap'),p=$('#paper'),s=Math.min(1,w.clientWidth/794);p.style.transform=s<1?'scale('+s+')':'';w.style.height=(p.offsetHeight*s)+'px'}
 function save(){try{localStorage.setItem(K,$('#paper').innerHTML)}catch(e){}}
 try{const v=localStorage.getItem(K);if(v)$('#paper').innerHTML=v}catch(e){}
@@ -71,13 +72,13 @@ fit();
 b.onclick=async()=>{const t=b.textContent,p=$('#paper'),w=$('#wrap');b.disabled=true;b.textContent='Menyiapkan…';
 try{if(document.activeElement)document.activeElement.blur();document.body.classList.add('cap');p.style.transform='';w.style.height='auto';
 const base=p.getBoundingClientRect().top,R=e=>{const r=e.getBoundingClientRect();return[r.top-base,r.bottom-base]};
-const U=[...p.querySelectorAll('.logo,h1,p,li,h3,h4,.sig,tr,.pb,.utuh')].filter(e=>e.classList.contains('sig')||!e.closest('.sig')),MAX=1000;
+const U=[...p.querySelectorAll('.logo,h1,p,li,h3,h4,.sig,tr,.pb,.utuh')].filter(e=>e.classList.contains('sig')||!e.closest('.sig')),MAX=p.querySelector('.rapat')?1030:1000;
 let st=[0],ps=0;U.forEach((e,i)=>{let[t,bt]=R(e);if(e.classList.contains('pb')){if(t>ps){st.push(t);ps=t}return}
 if((/^H[34]$/.test(e.tagName)||e.matches('p.lt'))&&U[i+1])bt=Math.max(bt,R(U[Math.min(i+2,U.length-1)])[1]);if(bt-ps>MAX&&t>ps){st.push(t);ps=t}});
 st.push(p.scrollHeight);const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),n=st.length-1;
 for(let k=0;k<n;k++){const h=st[k+1]-st[k];const cv=await html2canvas(p,{scale:2,backgroundColor:'#fff',x:0,y:st[k],width:794,height:h,windowWidth:794});
 if(k)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,14,210,h*210/794);pdf.setFontSize(8);pdf.setTextColor(120);pdf.text('Halaman '+(k+1)+' dari '+n,105,290,{align:'center'})}
-await dl.save({filename:'Penawaran-Tarheeb.pdf',data:pdf.output('blob')})}
+await dl.save({filename:/^Price List/.test($('#paper h1').textContent.trim())?'Price-List-Tarheeb.pdf':'Penawaran-Tarheeb.pdf',data:pdf.output('blob')})}
 catch(e){if(!e||e.code!=='declined'){b.textContent='Gagal, coba lagi';await new Promise(r=>setTimeout(r,2000))}}
 finally{document.body.classList.remove('cap');fit();b.disabled=false;b.textContent=t}}})();
 </script>
